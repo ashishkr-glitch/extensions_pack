@@ -1,0 +1,42 @@
+# Chrome Extension .gitignore
+
+# Build outputs
+build/
+dist/
+*.zip
+
+# Node modules (if you add any later)
+node_modules/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporary files
+*.tmp
+*.temp
+
+# Chrome extension specific
+# Keep manifest.json, content scripts, popup files, etc.
+# But ignore any generated files or build artifacts
+
+# If you use any package managers later
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Test files (if added later)
+test/
+tests/
+*.test.js
+*.spec.js
