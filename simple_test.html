@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Drag Resize Test</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        .popup {
+            position: absolute;
+            width: 300px;
+            height: 200px;
+            background: #f0f0f0;
+            border: 2px solid #333;
+            border-radius: 8px;
+            left: 100px;
+            top: 100px;
+        }
+
+        .header {
+            background: #333;
+            color: white;
+            padding: 10px;
+            cursor: move;
+            user-select: none;
+        }
+
+        .content {
+            padding: 10px;
+        }
+
+        .resize-handle {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 20px;
+            height: 20px;
+            background: #666;
+            cursor: se-resize;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #f00;
+            color: white;
+            border: none;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <h1>Simple Drag & Resize Test</h1>
+    <p>Try dragging the header and resizing from bottom-right corner.</p>
+
+    <div class="popup" id="popup">
+        <button class="close-btn" id="closeBtn">×</button>
+        <div class="header" id="header">Drag me!</div>
+        <div class="content">
+            <p>This is a test popup.</p>
+            <p>Width: <span id="width">300</span>px</p>
+            <p>Height: <span id="height">200</span>px</p>
+        </div>
+        <div class="resize-handle" id="resizeHandle"></div>
+    </div>
+
+    <script>
+        let isDragging = false;
+        let isResizing = false;
+        let offsetX, offsetY;
+        let startX, startY;
+        let startWidth, startHeight;
+
+        const popup = document.getElementById('popup');
+        const header = document.getElementById('header');
+        const resizeHandle = document.getElementById('resizeHandle');
+        const closeBtn = document.getElementById('closeBtn');
+        const widthSpan = document.getElementById('width');
+        const heightSpan = document.getElementById('height');
+
+        // Close button
+        closeBtn.addEventListener('click', () => {
+            popup.style.display = 'none';
+        });
+
+        // Drag functionality
+        header.addEventListener('mousedown', (e) => {
+            if (e.target === closeBtn) return;
+
+            isDragging = true;
+            offsetX = e.clientX - popup.offsetLeft;
+            offsetY = e.clientY - popup.offsetTop;
+            header.style.cursor = 'grabbing';
+            console.log('Drag started');
+        });
+
+        // Resize functionality
+        resizeHandle.addEventListener('mousedown', (e) => {
+            isResizing = true;
+            startX = e.clientX;
+            startY = e.clientY;
+            startWidth = popup.offsetWidth;
+            startHeight = popup.offsetHeight;
+            console.log('Resize started');
+            e.preventDefault();
+        });
+
+        // Mouse move
+        document.addEventListener('mousemove', (e) => {
+            if (isDragging) {
+                popup.style.left = (e.clientX - offsetX) + 'px';
+                popup.style.top = (e.clientY - offsetY) + 'px';
+            }
+
+            if (isResizing) {
+                const newWidth = Math.max(200, startWidth + (e.clientX - startX));
+                const newHeight = Math.max(150, startHeight + (e.clientY - startY));
+                popup.style.width = newWidth + 'px';
+                popup.style.height = newHeight + 'px';
+                widthSpan.textContent = Math.round(newWidth);
+                heightSpan.textContent = Math.round(newHeight);
+            }
+        });
+
+        // Mouse up
+        document.addEventListener('mouseup', () => {
+            if (isDragging) {
+                isDragging = false;
+                header.style.cursor = 'move';
+                console.log('Drag ended');
+            }
+            if (isResizing) {
+                isResizing = false;
+                console.log('Resize ended');
+            }
+        });
+
+        console.log('Simple test loaded');
+    </script>
+</body>
+</html>

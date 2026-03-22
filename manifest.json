@@ -6,7 +6,8 @@
   
   "permissions": [
     "activeTab",
-    "scripting"
+    "scripting",
+    "storage"
   ],
   
   "host_permissions": [
@@ -23,8 +24,11 @@
   ],
 
   "action": {
-    "default_popup": "popup/popup.html",
     "default_title": "Form Killer - Analyze forms & summarize T&C"
+  },
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'self'"
   },
 
   "icons": {
